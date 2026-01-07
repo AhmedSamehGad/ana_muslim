@@ -1,0 +1,93 @@
+<?php
+
+namespace Database\Seeders\Suras;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class AshShamsSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $ayahs = [
+            [
+                "ayah_number" => 1,
+                "text" => "وَٱلشَّمۡسِ وَضُحَىٰهَا"
+            ],
+            [
+                "ayah_number" => 2,
+                "text" => "وَٱلۡقَمَرِ إِذَا تَلَىٰهَا"
+            ],
+            [
+                "ayah_number" => 3,
+                "text" => "وَٱلنَّهَارِ إِذَا جَلَّىٰهَا"
+            ],
+            [
+                "ayah_number" => 4,
+                "text" => "وَٱلَّيۡلِ إِذَا يَغۡشَىٰهَا"
+            ],
+            [
+                "ayah_number" => 5,
+                "text" => "وَٱلسَّمَآءِ وَمَا بَنَىٰهَا"
+            ],
+            [
+                "ayah_number" => 6,
+                "text" => "وَٱلۡأَرۡضِ وَمَا طَحَىٰهَا"
+            ],
+            [
+                "ayah_number" => 7,
+                "text" => "وَنَفۡسٖ وَمَا سَوَّىٰهَا"
+            ],
+            [
+                "ayah_number" => 8,
+                "text" => "فَأَلۡهَمَهَا فُجُورَهَا وَتَقۡوَىٰهَا"
+            ],
+            [
+                "ayah_number" => 9,
+                "text" => "قَدۡ أَفۡلَحَ مَن زَكَّىٰهَا"
+            ],
+            [
+                "ayah_number" => 10,
+                "text" => "وَقَدۡ خَابَ مَن دَسَّىٰهَا"
+            ],
+            [
+                "ayah_number" => 11,
+                "text" => "كَذَّبَتۡ ثَمُودُ بِطَغۡوَىٰهَآ"
+            ],
+            [
+                "ayah_number" => 12,
+                "text" => "إِذِ ٱنۢبَعَثَ أَشۡقَىٰهَا"
+            ],
+            [
+                "ayah_number" => 13,
+                "text" => "فَقَالَ لَهُمۡ رَسُولُ ٱللَّهِ نَاقَةَ ٱللَّهِ وَسُقۡيَٰهَا"
+            ],
+            [
+                "ayah_number" => 14,
+                "text" => "فَكَذَّبُوهُ فَعَقَرُوهَا فَدَمۡدَمَ عَلَيۡهِمۡ رَبُّهُم بِذَنۢبِهِمۡ فَسَوَّىٰهَا"
+            ],
+            [
+                "ayah_number" => 15,
+                "text" => "وَلَا يَخَافُ عُقۡبَٰهَا"
+            ]
+        ];
+
+        $globalAyahNumber = 6085; // Adjust this based on the global ayah count
+        $suraId = 91; // Surah Ash-Shams is the 91st Surah in the Quran
+
+        foreach ($ayahs as $ayah) {
+            DB::table('ayahs')->insert([
+                'sura_id' => $suraId,
+                'ayah_number' => $ayah['ayah_number'],
+                'global_ayah_number' => $globalAyahNumber++,
+                'text' => $ayah['text'],
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+    }
+}

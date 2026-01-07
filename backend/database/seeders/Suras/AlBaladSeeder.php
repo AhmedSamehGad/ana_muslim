@@ -1,0 +1,113 @@
+<?php
+
+namespace Database\Seeders\Suras;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class AlBaladSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $ayahs = [
+            [
+                "ayah_number" => 1,
+                "text" => "لَآ أُقۡسِمُ بِهَٰذَا ٱلۡبَلَدِ"
+            ],
+            [
+                "ayah_number" => 2,
+                "text" => "وَأَنتَ حِلُّۢ بِهَٰذَا ٱلۡبَلَدِ"
+            ],
+            [
+                "ayah_number" => 3,
+                "text" => "وَوَالِدٖ وَمَا وَلَدَ"
+            ],
+            [
+                "ayah_number" => 4,
+                "text" => "لَقَدۡ خَلَقۡنَا ٱلۡإِنسَٰنَ فِي كَبَدٍ"
+            ],
+            [
+                "ayah_number" => 5,
+                "text" => "أَيَحۡسَبُ أَن لَّن يَقۡدِرَ عَلَيۡهِ أَحَدٞ"
+            ],
+            [
+                "ayah_number" => 6,
+                "text" => "يَقُولُ أَهۡلَكۡتُ مَالٗا لُّبَدًا"
+            ],
+            [
+                "ayah_number" => 7,
+                "text" => "أَيَحۡسَبُ أَن لَّمۡ يَرَهُۥٓ أَحَدٌ"
+            ],
+            [
+                "ayah_number" => 8,
+                "text" => "أَلَمۡ نَجۡعَل لَّهُۥ عَيۡنَيۡنِ"
+            ],
+            [
+                "ayah_number" => 9,
+                "text" => "وَلِسَانٗا وَشَفَتَيۡنِ"
+            ],
+            [
+                "ayah_number" => 10,
+                "text" => "وَهَدَيۡنَٰهُ ٱلنَّجۡدَيۡنِ"
+            ],
+            [
+                "ayah_number" => 11,
+                "text" => "فَلَا ٱقۡتَحَمَ ٱلۡعَقَبَةَ"
+            ],
+            [
+                "ayah_number" => 12,
+                "text" => "وَمَآ أَدۡرَىٰكَ مَا ٱلۡعَقَبَةُ"
+            ],
+            [
+                "ayah_number" => 13,
+                "text" => "فَكُّ رَقَبَةٍ"
+            ],
+            [
+                "ayah_number" => 14,
+                "text" => "أَوۡ إِطۡعَٰمٞ فِي يَوۡمٖ ذِي مَسۡغَبَةٖ"
+            ],
+            [
+                "ayah_number" => 15,
+                "text" => "يَتِيمٗا ذَا مَقۡرَبَةٍ"
+            ],
+            [
+                "ayah_number" => 16,
+                "text" => "أَوۡ مِسۡكِينٗا ذَا مَتۡرَبَةٖ"
+            ],
+            [
+                "ayah_number" => 17,
+                "text" => "ثُمَّ كَانَ مِنَ ٱلَّذِينَ ءَامَنُواْ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ وَتَوَاصَوۡاْ بِٱلۡمَرۡحَمَةِ"
+            ],
+            [
+                "ayah_number" => 18,
+                "text" => "أُوْلَـٰٓئِكَ أَصۡحَٰبُ ٱلۡمَيۡمَنَةِ"
+            ],
+            [
+                "ayah_number" => 19,
+                "text" => "وَٱلَّذِينَ كَفَرُواْ بِـَٔايَٰتِنَا هُمۡ أَصۡحَٰبُ ٱلۡمَشۡـَٔمَةِ"
+            ],
+            [
+                "ayah_number" => 20,
+                "text" => "عَلَيۡهِمۡ نَارٞ مُّؤۡصَدَةُۢ"
+            ]
+        ];
+
+        $globalAyahNumber = 6065; // Adjust this based on the global ayah count
+        $suraId = 90; // Surah Al-Balad is the 90th Surah in the Quran
+
+        foreach ($ayahs as $ayah) {
+            DB::table('ayahs')->insert([
+                'sura_id' => $suraId,
+                'ayah_number' => $ayah['ayah_number'],
+                'global_ayah_number' => $globalAyahNumber++,
+                'text' => $ayah['text'],
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+    }
+}

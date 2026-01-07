@@ -1,0 +1,77 @@
+<?php
+
+namespace Database\Seeders\Suras;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class AlAdiyatSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $ayahs = [
+            [
+                "ayah_number" => 1,
+                "text" => "وَٱلۡعَٰدِيَٰتِ ضَبۡحٗا"
+            ],
+            [
+                "ayah_number" => 2,
+                "text" => "فَٱلۡمُورِيَٰتِ قَدۡحٗا"
+            ],
+            [
+                "ayah_number" => 3,
+                "text" => "فَٱلۡمُغِيرَٰتِ صُبۡحٗا"
+            ],
+            [
+                "ayah_number" => 4,
+                "text" => "فَأَثَرۡنَ بِهِۦ نَقۡعٗا"
+            ],
+            [
+                "ayah_number" => 5,
+                "text" => "فَوَسَطۡنَ بِهِۦ جَمۡعًا"
+            ],
+            [
+                "ayah_number" => 6,
+                "text" => "إِنَّ ٱلۡإِنسَٰنَ لِرَبِّهِۦ لَكَنُودٞ"
+            ],
+            [
+                "ayah_number" => 7,
+                "text" => "وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٞ"
+            ],
+            [
+                "ayah_number" => 8,
+                "text" => "وَإِنَّهُۥ لِحُبِّ ٱلۡخَيۡرِ لَشَدِيدٌ"
+            ],
+            [
+                "ayah_number" => 9,
+                "text" => "۞أَفَلَا يَعۡلَمُ إِذَا بُعۡثِرَ مَا فِي ٱلۡقُبُورِ"
+            ],
+            [
+                "ayah_number" => 10,
+                "text" => "وَحُصِّلَ مَا فِي ٱلصُّدُورِ"
+            ],
+            [
+                "ayah_number" => 11,
+                "text" => "إِنَّ رَبَّهُم بِهِمۡ يَوۡمَئِذٖ لَّخَبِيرُۢ"
+            ]
+        ];
+
+        $globalAyahNumber = 6085; // Adjust this based on the global ayah count
+        $suraId = 100; // Surah Al-'Adiyat is the 100th Surah in the Quran
+
+        foreach ($ayahs as $ayah) {
+            DB::table('ayahs')->insert([
+                'sura_id' => $suraId,
+                'ayah_number' => $ayah['ayah_number'],
+                'global_ayah_number' => $globalAyahNumber++,
+                'text' => $ayah['text'],
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+    }
+}

@@ -1,0 +1,60 @@
+<?php
+
+namespace Database\Seeders\Suras;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class AlFajrSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $ayahs = [
+            ["ayah_number" => 1, "text" => "وَٱلۡفَجۡرِ"],
+            ["ayah_number" => 2, "text" => "وَلَيَالٍ عَشۡرٖ"],
+            ["ayah_number" => 3, "text" => "وَٱلشَّفۡعِ وَٱلۡوَتۡرِ"],
+            ["ayah_number" => 4, "text" => "وَٱلَّيۡلِ إِذَا يَسۡرِ"],
+            ["ayah_number" => 5, "text" => "هَلۡ فِي ذ_ٰلِكَ قَسَمٞ لِّذِي حِجۡرٍ"],
+            ["ayah_number" => 6, "text" => "أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِع_ٰدٍ"],
+            ["ayah_number" => 7, "text" => "إِرَمَ ذ_ٰتِ ٱلۡعِمَادِ"],
+            ["ayah_number" => 8, "text" => "ٱلَّتِي لَمۡ يُخۡلَقۡ مِثۡلُهَا فِي ٱلۡبِلَٰدِ"],
+            ["ayah_number" => 9, "text" => "وَثَمُودَ ٱلَّذِينَ جَابُواْ ٱلصَّخۡرَ بِٱلۡوَادِ"],
+            ["ayah_number" => 10, "text" => "وَفِرۡعَوۡنَ ذِي ٱلۡأَوۡتَادِ"],
+            ["ayah_number" => 11, "text" => "ٱلَّذِينَ ط_غَوۡاْ فِي ٱلۡبِلَٰدِ"],
+            ["ayah_number" => 12, "text" => "ف_أَكۡثَرُواْ فِيهَا ٱلۡفَسَادَ"],
+            ["ayah_number" => 13, "text" => "ف_صَبَّ عَلَيۡهِمۡ رَبُّكَ سَوۡطَ ع_ذَابٍ"],
+            ["ayah_number" => 14, "text" => "إِنَّ رَبَّكَ لَبِٱلۡمِرۡصَادِ"],
+            ["ayah_number" => 15, "text" => "ف_أَمَّا ٱلۡإِنسَٰنُ إِذَا مَا ٱبۡتَلَىٰهُ رَبُّهُۥ ف_أَكۡرَمَهُۥ وَنَعَّمَهُۥ فَيَقُولُ رَبِّيٓ أَكۡرَمَنِ"],
+            ["ayah_number" => 16, "text" => "وَأَمَّآ إِذَا مَا ٱبۡتَلَىٰهُ ف_قَدَرَ عَلَيۡهِ رِزۡقَهُۥ فَيَقُولُ رَبِّيٓ أَهَٰنَنِ"],
+            ["ayah_number" => 17, "text" => "كَلَّاۖ بَل لَّا تُكۡرِمُونَ ٱلۡيَتِيمَ"],
+            ["ayah_number" => 18, "text" => "وَلَا تَحَـٰٓضُّونَ عَلَىٰ طَعَامِ ٱلۡمِسۡكِينِ"],
+            ["ayah_number" => 19, "text" => "وَتَأۡكُلُونَ ٱلتُّرَاثَ أَكۡلٗا لَّمّٗا"],
+            ["ayah_number" => 20, "text" => "وَتُحِبُّونَ ٱلۡمَالَ حُبّٗا جَمّٗا"],
+            ["ayah_number" => 21, "text" => "كَلَّآۖ إِذَا دُكَّتِ ٱلۡأَرۡضُ دَكّٗا دَكّٗا"],
+            ["ayah_number" => 22, "text" => "وَجَآءَ رَبُّكَ وَٱلۡمَلَكُ صَفّٗا صَفّٗا"],
+            ["ayah_number" => 23, "text" => "وَجِاْيٓءَ يَوۡمَئِذِۭ بِجَهَنَّمَۚ يَوۡمَئِذٖ يَتَذَكَّرُ ٱلۡإِنسَٰنُ وَأَنَّىٰ لَهُ ٱلذِّكۡرَىٰ"],
+            ["ayah_number" => 24, "text" => "يَقُولُ ي_ٰلَيۡتَنِي قَدَّمۡتُ لِحَي_ٰتِي"],
+            ["ayah_number" => 25, "text" => "فَيَوۡمَئِذٖ لَّا يُع_ذِّبُ ع_ذَابَهُۥٓ أَحَدٞ"],
+            ["ayah_number" => 26, "text" => "وَلَا يُوثِقُ وَثَاقَهُۥٓ أَحَدٞ"],
+            ["ayah_number" => 27, "text" => "ي_ٰٓأَيَّتُهَا ٱلنَّفۡسُ ٱلۡمُطۡمَئِنَّةُ"],
+            ["ayah_number" => 28, "text" => "ٱرۡجِعِيٓ إِلَىٰ رَبِّكِ رَاضِيَةٗ مَّرۡضِيَّةٗ"],
+            ["ayah_number" => 29, "text" => "ف_ٱدۡخُلِي فِي عِب_ٰدِي"],
+            ["ayah_number" => 30, "text" => "وَٱدۡخُلِي جَنَّتِي"]
+        ];
+
+        $globalAyahNumber = 6095; // Adjust based on global count
+        $suraId = 89;
+
+        foreach ($ayahs as $ayah) {
+            DB::table('ayahs')->insert([
+                'sura_id' => $suraId,
+                'ayah_number' => $ayah['ayah_number'],
+                'global_ayah_number' => $globalAyahNumber++,
+                'text' => $ayah['text'],
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+    }
+}
