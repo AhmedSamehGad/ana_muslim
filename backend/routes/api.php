@@ -13,6 +13,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 Route::post('register', [UserController::class, 'register']);
 Route::post('/login', [UserController::class, 'login']);
+Route::middleware('auth:sanctum')->post('/logout', [UserController::class, 'logout']);
 
 // ==================== QURAN ROUTES ====================
 // Juz Routes
@@ -37,12 +38,16 @@ Route::get('/surahs/list', [SuraController::class, 'getAllSurahs']);
 // ==================== HADITH ROUTES ====================
 // Hadith Routes
 Route::get('/hadiths', [HadithController::class, 'getAllHadiths']);
-Route::get('/hadiths/{id}', [HadithController::class, 'getHadithById']);
+
+// Fixed paths must be declared before /hadiths/{id}, otherwise Laravel matches
+// "random", "daily", "search" and "statistics" as the {id} parameter.
 Route::get('/hadiths/random', [HadithController::class, 'getRandomHadith']);
 Route::get('/hadiths/daily', [HadithController::class, 'getDailyHadith']);
 Route::get('/hadiths/search', [HadithController::class, 'searchHadiths']);
-Route::get('/hadiths/narrator/{narratorName}', [HadithController::class, 'searchByNarrator']);
 Route::get('/hadiths/statistics', [HadithController::class, 'getHadithStatistics']);
+Route::get('/hadiths/narrator/{narratorName}', [HadithController::class, 'searchByNarrator']);
+
+Route::get('/hadiths/{id}', [HadithController::class, 'getHadithById']);
 
 // Collection Routes
 Route::get('/collections', [HadithController::class, 'getAllCollections']);

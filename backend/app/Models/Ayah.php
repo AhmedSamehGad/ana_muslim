@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Symfony\Component\CssSelector\Node\FunctionNode;
 
 class Ayah extends Model
 {
@@ -13,7 +12,6 @@ class Ayah extends Model
     protected $fillable = [
         'sura_id',
         'global_ayah_number',
-        'juz_id',
         'ayah_number',
         'text',
     ];

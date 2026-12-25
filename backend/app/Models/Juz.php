@@ -22,10 +22,16 @@ class Juz extends Model
         return $this->hasMany(Sura::class, 'juz_id');
     }
 
-    // Updated ayahs() relationship method
+    /**
+     * Ayahs belonging to this juz.
+     *
+     * The ayahs table has no juz_id column: a juz is defined by the range of
+     * ayah ids it spans, so the relation is keyed on the ayah id and bounded by
+     * this juz's start and end ayah.
+     */
     public function ayahs()
     {
-        return $this->hasMany(Ayah::class, 'id'); // Ensure the correct foreign key
+        return $this->hasMany(Ayah::class, 'id')
+            ->whereBetween('id', [$this->start_ayah_id, $this->end_ayah_id]);
     }
-    
 }

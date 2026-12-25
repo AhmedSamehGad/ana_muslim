@@ -404,18 +404,29 @@ class SuraController extends Controller
                          ->limit($limit)
                          ->get();
 
+            // A juz is a range of ayah numbers, so resolve each ayah's juz from
+            // the juz table instead of reading a juz_number the ayahs do not have.
+            $juzRanges = Juz::orderBy('juz_number')
+                             ->get(['juz_number', 'start_ayah_id', 'end_ayah_id']);
+
             $result = [
                 'search_query' => $keyword,
                 'total_results' => $ayahs->count(),
                 'limit_applied' => $limit,
-                'results' => $ayahs->map(function ($ayah) {
+                'results' => $ayahs->map(function ($ayah) use ($juzRanges) {
+                    $globalNumber = $ayah->global_ayah_number ?? $ayah->id;
+                    $juz = $juzRanges->first(function ($range) use ($globalNumber) {
+                        return $globalNumber >= $range->start_ayah_id
+                            && $globalNumber <= $range->end_ayah_id;
+                    });
+
                     return [
                         'surah_id' => $ayah->sura->id,
                         'surah_name' => $ayah->sura->name,
                         'ayah_id' => $ayah->id,
                         'ayah_number' => $ayah->ayah_number,
                         'text' => $ayah->text,
-                        'juz_number' => $ayah->juz_number ?? 'Unknown',
+                        'juz_number' => $juz->juz_number ?? null,
                         'full_reference' => $ayah->sura->name . ' ' . $ayah->ayah_number,
                     ];
                 }),

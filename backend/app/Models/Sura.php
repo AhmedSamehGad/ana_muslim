@@ -10,10 +10,11 @@ class Sura extends Model
     use HasFactory;
 
     protected $fillable = [
-        'sura_name',
+        'name',
         'place',
-        'number_of_ayahs',
-        'revelation_place'
+        'order',
+        'total_ayahs',
+        'juz_id',
     ];
 
     public function ayahs()

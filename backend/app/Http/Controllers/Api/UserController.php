@@ -32,8 +32,6 @@ class UserController extends Controller
 
     public function login(Request $request)
     {
-        Log::info('Login endpoint hit', ['request' => $request->all()]);
-
         $request->validate([
             'user_name' => 'required|string',
             'password' => 'required',
@@ -46,6 +44,9 @@ class UserController extends Controller
         }
 
         $token = $user->createToken($request->user_name)->plainTextToken;
+
+        // Log the attempt without the request body: it contains the password.
+        Log::info('User logged in', ['user_name' => $user->user_name]);
 
         return response()->json(['message' => 'Login successful', 'token' => $token]);
     }
