@@ -186,6 +186,8 @@ class SuraController extends Controller
                 return $this->errorResponse('Surah not found', 404);
             }
 
+            $juzNumberFor = $this->juzNumberResolver();
+
             $result = [
                 'surah_id' => $surah->id,
                 'surah_number' => $surah->surah_number ?? $surah->id,
@@ -193,12 +195,12 @@ class SuraController extends Controller
                 'surah_name_arabic' => $surah->arabic_name ?? $surah->name,
                 'total_ayahs' => $surah->ayahs->count(),
                 'revelation_type' => $surah->revelation_type ?? 'Unknown',
-                'ayahs' => $surah->ayahs->map(function ($ayah) {
+                'ayahs' => $surah->ayahs->map(function ($ayah) use ($juzNumberFor) {
                     return [
                         'ayah_id' => $ayah->id,
                         'ayah_number' => $ayah->ayah_number,
                         'text' => $ayah->text,
-                        'juz_number' => $ayah->juz_number ?? 'Unknown',
+                        'juz_number' => $juzNumberFor($ayah) ?? 'Unknown',
                         'page_number' => $ayah->page_number ?? 'Unknown',
                     ];
                 }),
@@ -229,6 +231,8 @@ class SuraController extends Controller
                 return $this->errorResponse('Surah not found: ' . $decodedSurahName, 404);
             }
 
+            $juzNumberFor = $this->juzNumberResolver();
+
             $result = [
                 'surah_id' => $surah->id,
                 'surah_number' => $surah->surah_number ?? $surah->id,
@@ -236,12 +240,12 @@ class SuraController extends Controller
                 'surah_name_arabic' => $surah->arabic_name ?? $surah->name,
                 'total_ayahs' => $surah->ayahs->count(),
                 'revelation_type' => $surah->revelation_type ?? 'Unknown',
-                'ayahs' => $surah->ayahs->map(function ($ayah) {
+                'ayahs' => $surah->ayahs->map(function ($ayah) use ($juzNumberFor) {
                     return [
                         'ayah_id' => $ayah->id,
                         'ayah_number' => $ayah->ayah_number,
                         'text' => $ayah->text,
-                        'juz_number' => $ayah->juz_number ?? 'Unknown',
+                        'juz_number' => $juzNumberFor($ayah) ?? 'Unknown',
                         'page_number' => $ayah->page_number ?? 'Unknown',
                     ];
                 }),
@@ -280,6 +284,8 @@ class SuraController extends Controller
                          ->orderBy('ayah_number')
                          ->paginate($perPage, ['*'], 'page', $page);
 
+            $juzNumberFor = $this->juzNumberResolver();
+
             $result = [
                 'surah_id' => $surah->id,
                 'surah_number' => $surah->surah_number ?? $surah->id,
@@ -289,12 +295,12 @@ class SuraController extends Controller
                 'current_page' => $ayahs->currentPage(),
                 'per_page' => $ayahs->perPage(),
                 'last_page' => $ayahs->lastPage(),
-                'ayahs' => $ayahs->map(function ($ayah) {
+                'ayahs' => $ayahs->map(function ($ayah) use ($juzNumberFor) {
                     return [
                         'ayah_id' => $ayah->id,
                         'ayah_number' => $ayah->ayah_number,
                         'text' => $ayah->text,
-                        'juz_number' => $ayah->juz_number ?? 'Unknown',
+                        'juz_number' => $juzNumberFor($ayah) ?? 'Unknown',
                         'page_number' => $ayah->page_number ?? 'Unknown',
                     ];
                 }),
@@ -312,7 +318,7 @@ class SuraController extends Controller
     public function getAllSurahs()
     {
         try {
-            $surahs = Sura::orderBy('id')->get(['id', 'name', 'arabic_name', 'total_ayahs', 'revelation_type']);
+            $surahs = Sura::orderBy('id')->get(['id', 'name', 'place', 'total_ayahs']);
 
             $result = [
                 'total_surahs' => $surahs->count(),
@@ -363,6 +369,8 @@ class SuraController extends Controller
                 return $this->errorResponse('Ayah not found in ' . $surah->name, 404);
             }
 
+            $juzNumberFor = $this->juzNumberResolver();
+
             $result = [
                 'surah_id' => $surah->id,
                 'surah_number' => $surah->surah_number ?? $surah->id,
@@ -371,7 +379,7 @@ class SuraController extends Controller
                 'ayah_id' => $ayah->id,
                 'ayah_number' => $ayah->ayah_number,
                 'text' => $ayah->text,
-                'juz_number' => $ayah->juz_number ?? 'Unknown',
+                'juz_number' => $juzNumberFor($ayah) ?? 'Unknown',
                 'page_number' => $ayah->page_number ?? 'Unknown',
                 'full_reference' => $surah->name . ' ' . $ayah->ayah_number,
             ];
@@ -493,7 +501,30 @@ class SuraController extends Controller
     }
 
     // ==================== HELPER METHODS ====================
-    
+
+    /**
+     * A juz is a range of ayah numbers, so an ayah's juz is resolved from the
+     * juz table instead of a juz_number the ayahs do not carry. Returns a
+     * callable that maps one ayah to its juz number, or null when no range
+     * covers it.
+     */
+    private function juzNumberResolver()
+    {
+        $juzRanges = Juz::orderBy('juz_number')
+                         ->get(['juz_number', 'start_ayah_id', 'end_ayah_id']);
+
+        return function ($ayah) use ($juzRanges) {
+            $globalNumber = $ayah->global_ayah_number ?? $ayah->id;
+
+            $juz = $juzRanges->first(function ($range) use ($globalNumber) {
+                return $globalNumber >= $range->start_ayah_id
+                    && $globalNumber <= $range->end_ayah_id;
+            });
+
+            return $juz->juz_number ?? null;
+        };
+    }
+
     /**
      * Format successful response
      */

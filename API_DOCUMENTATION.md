@@ -104,7 +104,7 @@ All open, no authentication. Surahs can be addressed by their numeric id (1 to 1
   "data": {
     "total_surahs": 114,
     "surahs": [
-      { "surah_id": 1, "surah_number": 1, "surah_name": "الفاتحة", "surah_name_arabic": "الفاتحة", "total_ayahs": 7, "revelation_type": "Unknown" }
+      { "surah_id": 1, "surah_number": 1, "surah_name": "الفاتحة", "surah_name_arabic": "الفاتحة", "total_ayahs": 7, "revelation_type": "Meccan" }
     ]
   },
   "status": 200
@@ -123,9 +123,9 @@ All open, no authentication. Surahs can be addressed by their numeric id (1 to 1
     "surah_name": "الفاتحة",
     "surah_name_arabic": "الفاتحة",
     "total_ayahs": 7,
-    "revelation_type": "Unknown",
+    "revelation_type": "Meccan",
     "ayahs": [
-      { "ayah_id": 1, "ayah_number": 1, "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ", "juz_number": "Unknown", "page_number": "Unknown" }
+      { "ayah_id": 1, "ayah_number": 1, "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ", "juz_number": 1, "page_number": "Unknown" }
     ]
   },
   "status": 200
@@ -340,7 +340,8 @@ Any authenticated user can write: there are no roles or admin accounts in the sc
 ## Notes on the data
 
 - **Search is diacritics-sensitive.** The ayah text is stored with full tashkeel, so `q=الرحمن` will not match `الرَّحْمَنِ`. Search for the vocalised form, or search a fragment without diacritics where the text has none.
-- **`juz_number` in `/search/ayahs`** is resolved from the juz ranges, so it is a real number.
-- **`revelation_type`, `page_number` and the `juz_number` inside `/surah/{id}`** come back as `"Unknown"`: the surahs table stores Mecca or Medina in a `place` column and holds no mushaf page numbers, and the ayahs table has no juz column.
+- **`juz_number` is resolved, not stored.** The ayahs table has no juz column, so every ayah's juz comes from the juz table's ayah ranges. That covers `/search/ayahs`, `/surah/{id}`, `/surah/name/{name}`, the paginated ayah list and `/ayah/{surahName}/{ayahNumber}`.
+- **`revelation_type` is derived from `place`.** The surahs table stores Mecca or Medina in `place`; `revelation_type` returns `"Meccan"` or `"Medinan"` from it. 86 surahs are Meccan and 28 Medinan.
+- **`page_number` comes back as `"Unknown"`.** Mushaf page numbers are not in the data.
 - **Nine of the ten seeded collections have no hadiths.** Only 40 Hadith Nawawi is populated, with 42 hadiths.
 - The seeded Quran is complete: 114 surahs, 6236 ayahs, 30 juz.

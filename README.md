@@ -21,7 +21,7 @@ It is the back end for a mobile app called Ana Muslim. There is no front end in 
 - No roles: any authenticated user can create, edit and delete hadiths.
 - Nine of the ten collections are named but empty; only 40 Hadith Nawawi has hadiths.
 - No password reset (there is no email column), no email verification, no rate limiting.
-- Fields the data cannot fill come back as `"Unknown"`: `revelation_type`, `page_number`, and the `juz_number` inside a single surah's ayah list.
+- Mushaf page numbers are not in the data, so `page_number` comes back as `"Unknown"`. `revelation_type` is derived from the surah's `place` (Meccan or Medinan) and each ayah's `juz_number` is resolved from the juz ranges.
 
 ## Requirements
 
